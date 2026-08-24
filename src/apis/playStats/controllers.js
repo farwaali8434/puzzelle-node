@@ -1,4 +1,5 @@
-const playStatsModal = require("./modals")
+const PlayStatsModal = require("./modals");
+const PuzzleModal = require("../puzzle/modals");
 
 module.exports.getPuzzleStats = async (req, res) => {
   try {

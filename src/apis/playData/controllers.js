@@ -1,4 +1,6 @@
-const { PlayDataModal } = require("./modals");
+const PlayDataModal = require("./modals");
+const PuzzleModal = require("../puzzle/modals");
+const mongoose = require("mongoose");
 
 module.exports.createPlay = async (req, res) => {
   try {
@@ -47,7 +49,7 @@ module.exports.getPlay = async (req, res) => {
     if (!play) {
       return res.status(200).json({ play: null });
     }
-    return res.status(200).json(play);
+    return res.status(200).json({ play });
   } catch (error) {
     console.log(error);
     return res.status(500).json({ message: "Something went wrong" });

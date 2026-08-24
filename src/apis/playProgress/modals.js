@@ -1,8 +1,8 @@
-const playProgressSchema = require("./schema")
-const TABLE_NAME = require('./constants.js')
+const { playProgressSchema } = require("./schema");
+const { TABLE_NAME } = require("./constants.js");
 const mongoose = require("mongoose");
 
-const PlayStatsModal = mongoose.modal("playProgress", playProgressSchema, TABLE_NAME);
+const PlayProgressModal = mongoose.model("PlayProgress", playProgressSchema, TABLE_NAME);
 
-module.exports = PlayProgressModal
+module.exports = PlayProgressModal;
 

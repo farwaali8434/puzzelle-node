@@ -7,9 +7,9 @@ const {
   updatePlaySchema,
 } = require("./validation");
 const isAuth = require("../../middleware/isAuth")
-const { getCurrentPlay, createPlay, updatePlay, myPlays } = require("./controller");
+const { getCurrentPlay, createPlay, updatePlay, myPlays, getPlay } = require("./controllers");
 
-router.get("/current", getCurrentPlay);
+router.get("/current", getPlay);
 router.post("/", attachUserIfPresent, validate(createPlaySchema), createPlay);
 router.patch("/:id", validate(updatePlaySchema), updatePlay);
 router.get("/my", isAuth, myPlays);

@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { signup, login, forgotPassword, resetPassword, updateUser, getUser, changePassword } = require("./controller");
+const { signup, login, forgotPassword, resetPassword, updateUser, getUser, changePassword } = require("./controllers");
 const validate = require("../../middleware/validate");
 const isAuth = require("../../middleware/isAuth");
 const { signupSchema, loginSchema, forgotPasswordSchema, resetPasswordSchema, updateUserSchema, changePasswordSchema } = require("./validation");

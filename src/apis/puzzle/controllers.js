@@ -1,6 +1,7 @@
-import PuzzleModal from "./modals";
-const { uploadImage } = require("../../utils/upload");
+const PuzzleModal = require("./modals");
+const { uploadImage } = require("../../utills/image-upload");
 const fs = require("fs");
+const mongoose = require("mongoose");
 
 module.exports.createPuzzle = async (req, res) => {
   try {
@@ -111,10 +112,10 @@ module.exports.getAllPuzzles = async (req, res) => {
   }
 };
 
-module.exports.getMyPuzzles = async (res, req) => {
+module.exports.getMyPuzzles = async (req, res) => {
   try {
-    const limit = parseInt(res.query.limit) || 20;
-    const page = parseInt(res.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 20;
+    const page = parseInt(req.query.page) || 1;
     const skip = (page - 1) * limit;
     let query = [
       {

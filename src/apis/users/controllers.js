@@ -1,9 +1,11 @@
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-const UserModel = require("./model");
+const UserModel = require("./modals");
+const { sendEmail } = require("../../utills/email");
 
 module.exports.signup = async (req, res) => {
   try {
+    console.log("req", req)
     const { firstName, lastName, email, password } = req.body;
 
     // check if email already exists
@@ -13,14 +15,14 @@ module.exports.signup = async (req, res) => {
     }
 
     // hash the password — never store it plain
-    const password = await bcrypt.hash(password, 10);
+    const hashPassword = await bcrypt.hash(password, 10);
 
     // save the user
     const newUser = await UserModel.create({
       firstName,
       lastName,
       email,
-      password,
+      password: hashPassword,
       authProvider: "email",
     });
 
@@ -45,7 +47,7 @@ module.exports.signup = async (req, res) => {
 module.exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
-    const user = await UserModal.findOne({ email });
+    const user = await UserModel.findOne({ email });
     if (!user) {
       return res.status(401).json({ message: "Invalid credentials" });
     }
@@ -72,7 +74,7 @@ module.exports.login = async (req, res) => {
 module.exports.forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
-    const user = await UserModal.findOne({ email });
+    const user = await UserModel.findOne({ email });
     if (user) {
       let token = jwt.sign(
         { id: user?._id },
@@ -81,7 +83,7 @@ module.exports.forgotPassword = async (req, res) => {
       );
       await sendEmail({
         to: email,
-        templateId: 1,
+        templateId: 2,
         params: {
           name: user?.firstName,
           link: `http://localhost:3000/reset-password/${token}`,
@@ -101,7 +103,7 @@ module.exports.resetPassword = async (req, res) => {
   try {
     const { token, newPassword } = req.body;
     const decoded = jwt.verify(token, process.env.FORGOT_PASSWORD_SECRET_KEY);
-    const user = await UserModal.findById(decoded?.id);
+    const user = await UserModel.findById(decoded?.id);
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     } else {

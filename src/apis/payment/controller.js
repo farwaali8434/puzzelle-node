@@ -1,5 +1,6 @@
-import PaymentModal from "./modals";
-import PuzzleModal from "../puzzle/modals";
+const PaymentModal = require("./modals");
+const PuzzleModal = require("../puzzle/modals");
+const { createPaymentIntent } = require("../../utills/payment-intent");
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 
 
@@ -79,6 +80,24 @@ module.exports.stripeWebhook = async (req, res) => {
     }
 
     return res.status(200).json({ received: true });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Something went wrong" });
+  }
+};
+module.exports.getPayment = async (req, res) => {
+  try {
+    const payment = await PaymentModel.findById(req.params.id);
+    if (!payment) {
+      return res.status(404).json({ message: "Payment not found" });
+    }
+
+    const isOwner = payment.userId.toString() === req.userId;
+    if (!isOwner) {
+      return res.status(403).json({ message: "This payment does not belong to you" });
+    }
+
+    return res.status(200).json({ payment });
   } catch (error) {
     console.log(error);
     return res.status(500).json({ message: "Something went wrong" });
